@@ -1,0 +1,21 @@
+# AI temporary cache
+.ai/cache/*
+!.ai/cache/.gitkeep
+
+# Reference works in sample/ (prevent accidental push of copyrighted works)
+sample/*
+!sample/README.md
+
+# Windows / WSL NTFS Alternate Data Stream artifacts
+*:Zone.Identifier
+*:Zone.Identifier:*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python cache
+__pycache__/
+*.pyc

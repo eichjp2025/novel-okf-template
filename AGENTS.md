@@ -21,7 +21,7 @@ Project rules for writing long-form fiction with Gemini / Antigravity and OKF v0
 | `sample/` | Reference works (**Read-Only**) | Favorite authors / style references. **MUST NOT edit/delete; MUST NOT open during drafting** |
 | `.ai/` | AI-only workspace | Project index (`projects.md`), decision/discard log (`notes/`), scratch drafts (`work/`), temp data (`cache/`) |
 | `references/` | Reference specs & templates | Pinned OKF v0.2 spec (`okf/SPEC.md`, do not edit) and novel templates (`templates/`) |
-| `scripts/` | Deterministic checks | OKF conformance, character count, and NG-expression checker (`check_okf.py`) |
+| `scripts/` | Optional helper | Optional OKF/character-count/NG checker (`check_okf.py`; run ONLY if `<author>` explicitly requests it) |
 | `AGENTS.md` / `README.md` / `SETUP.md` | Rules & guides | Always-loaded AI rules (English), human guide (Japanese), one-time setup guide (Japanese) |
 
 Rules:
@@ -109,14 +109,14 @@ Full spec: `references/okf/SPEC.md`
 
 ## 8. Verification Rules
 
-- After modifying `okf/` or `novel/`, ALWAYS run and verify actual output before finishing:
-  ```bash
-  python3 scripts/check_okf.py
-  ```
-- Never guess or fabricate check results.
+- **No external CLI tools required**: MUST NOT check for, require, or ask `<author>` to install `git`, `python`, `python3`, or other external tools.
+- **Default verification (direct inspection)**: After modifying `okf/` or `novel/`, inspect the changed files directly before finishing to verify:
+  - OKF v0.2 rules (only bundle-root `okf/index.md` has frontmatter, no frontmatter on nested `index.md` / `log.md`, required `type` and valid `status`, `index.md` registration, valid bundle-relative links, `## YYYY-MM-DD` headings in `okf/log.md`).
+  - No expressions matching the NG list in `okf/style/style-guide.md` in `novel/episodes/`.
+- **Optional script**: Run `scripts/check_okf.py` ONLY if `<author>` explicitly asks for it. Never guess or fabricate check results.
 
 ## 9. Git, Secrets & Safety Rules
 
-- **Git**: MUST NOT run `commit`, `amend`, `push`, or PR creation without explicit instruction from `<author>`.
+- **No Git Required**: Do NOT assume Git is installed or used. MUST NOT check for `git`, inspect `.git`, or run any `git` command (`clone`, `init`, `status`, `commit`, `amend`, `push`, etc.) without explicit instruction from `<author>`.
 - **Secrets**: Never write API keys, tokens, or personal credentials into files, logs, or commits.
 - **Destructive actions**: Always ask `<author>` before irreversible actions (file deletion, overwriting without backup, force operations). When in doubt, treat as irreversible and ask.

@@ -8,28 +8,28 @@ Gemini / Antigravity と **Open Knowledge Format (OKF) v0.2** を組み合わせ
 
 ## Quick Start（Antigravity での始め方）
 
-Antigravity をインストール済みであれば、以下のどちらかの方法で対話形式の初回セットアップを開始できます。
+Antigravity をインストール済みであれば、**`git` や `python` の導入なし**で、対話形式の初回セットアップを開始できます。
 
-### 方法 A: Antigravity にプロンプトを貼って始める（手軽）
+### 方法 A: Antigravity にプロンプトを貼って始める（おすすめ・手軽）
 
-Antigravity を開き、以下の命令文をそのまま入力してください。
-※ 初回のリポジトリ取得時にネットワークアクセスの許可を求められた場合は承認してください。
+Antigravity を開き、以下の命令文をそのまま貼り付けて送信してください。
+※ 初回の ZIP ダウンロード時にネットワークアクセスの許可を求められた場合は承認してください。
 
 ```text
-https://github.com/eichjp2025/novel-okf-template をダウンロードして新しい小説執筆プロジェクトを作成し、リポジトリ内の SETUP.md に従って初回セットアップを進めてください。
+https://github.com/eichjp2025/novel-okf-template/archive/refs/heads/main.zip を、git や python コマンドは使わず（有無確認もせず）OS 標準機能でダウンロード・展開して新しい小説執筆プロジェクトのフォルダを作成し、展開したフォルダ内の SETUP.md に従って初回セットアップを進めてください。
 ```
 
-### 方法 B: 手元にダウンロードしてから始める（安心・GitHub ユーザー向け）
+### 方法 B: 手元に ZIP をダウンロードしてから始める（コマンド実行なしで開始）
 
-1. GitHub の **「Use this template」**、または `git clone` / ZIP ダウンロードでローカルに配置する。
-2. 配置したフォルダを Antigravity で開く。
+1. [main.zip をダウンロード](https://github.com/eichjp2025/novel-okf-template/archive/refs/heads/main.zip)（または GitHub の **「<> Code」→「Download ZIP」**）して解凍する。
+2. 解凍したフォルダを Antigravity で開く。
 3. チャット欄で以下を入力する。
 
 ```text
 SETUP.md に従って、この小説執筆プロジェクトの初回セットアップを進めてください。
 ```
 
-※ セットアップでは外部パッケージのインストールや OS 設定の変更は行いません（フォルダ内の初期設定と標準 Python による動作確認のみ）。
+※ セットアップでは外部パッケージのインストール、OS 設定の変更、`git` や `python` 等のツール導入・確認は一切行いません（フォルダ内のテキストファイル編集のみで完結します）。
 
 ---
 
@@ -41,11 +41,11 @@ SETUP.md に従って、この小説執筆プロジェクトの初回セット�
 | `SETUP.md` | 初回セットアップ用の AI 指示書（完了後は削除可） |
 | `novel/` | 作品本体（`plot/outline.md`・`plot/beats/`・`episodes/`） |
 | `okf/` | 設定資料バンドル（Story Bible）。OKF v0.2 準拠 |
-| `sample/` | 参考にしたい小説・好きな作家の作品（**読み取り専用・執筆時非参照・`.gitignore` 対象**） |
+| `sample/` | 参考にしたい小説・好きな作家の作品（**読み取り専用・執筆時非参照**） |
 | `.ai/` | AI 専用領域（索引 `projects.md`、検討ログ・ボツ案 `notes/`、下書き `work/`、一時データ `cache/`） |
 | `references/okf/` | OKF v0.2 仕様書のピン留めコピー（無改変） |
 | `references/templates/` | キャラ・世界観・時系列・伏線・各話サマリー・文体ガイド・話ビートのテンプレート |
-| `scripts/check_okf.py` | OKF 準拠・リンク切れ・文字数・NG表現をチェックする軽量スクリプト（標準 Python のみ） |
+| `scripts/check_okf.py` | **任意**・Python 環境がある場合のみ使える自動チェック用スクリプト（通常は使用不要） |
 
 ### `okf/` のカテゴリ構成
 
@@ -73,7 +73,13 @@ SETUP.md に従って、この小説執筆プロジェクトの初回セット�
 | `/grill-me` | **構想・プロット・設定の壁打ち**。新作品の前提・キャラの動機・世界観の制約・プロットの穴を対話インタビュー形式で詰める。`novel/plot/outline.md` や主要 `okf/` を `status: stable` に確定させる前に使うと効果的 |
 | `/learn` | **文体や好みの定着**。執筆中に表現・口調・描写の癖を修正したとき、その方針を次回以降も引き継ぐよう記憶・ルール（`okf/style/style-guide.md` 等）へ定着させたいときに使う |
 
-## 検証コマンド
+## 検証について
+
+通常は **AI が `okf/` や `novel/` のファイルを直接読み取って整合性・OKF 準拠・NG 表現を確認するため、コマンドの実行や Python の導入は不要です。**
+
+### （任意）Python スクリプトによる一括チェック
+
+Python 3 が導入されている環境で機械的に一括チェックしたい場合のみ、以下のコマンドを利用できます（ユーザーから明示的に依頼されない限り、AI が自動実行することはありません）。
 
 ```bash
 python3 scripts/check_okf.py

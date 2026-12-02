@@ -46,6 +46,7 @@ SETUP.md に従って、この小説執筆プロジェクトの初回セット�
 | `references/okf/` | OKF v0.2 仕様書のピン留めコピー（無改変） |
 | `references/templates/` | キャラ・世界観・時系列・伏線・各話サマリー・文体ガイド・話ビートのテンプレート |
 | `scripts/check_okf.py` | **任意**・Python 環境がある場合のみ使える自動チェック用スクリプト（通常は使用不要） |
+| `.agents/skills/` | Antigravity 用ワークスペーススキル（例: 官能・親密描写向けの `sensual-novel`／該当ジャンル執筆時のみ自動発動） |
 
 ### `okf/` のカテゴリ構成
 

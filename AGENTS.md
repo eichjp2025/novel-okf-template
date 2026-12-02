@@ -22,6 +22,7 @@ Project rules for writing long-form fiction with Gemini / Antigravity and OKF v0
 | `.ai/` | AI-only workspace | Project index (`projects.md`), decision/discard log (`notes/`), scratch drafts (`work/`), temp data (`cache/`) |
 | `references/` | Reference specs & templates | Pinned OKF v0.2 spec (`okf/SPEC.md`, do not edit) and novel templates (`templates/`) |
 | `scripts/` | Optional helper | Optional OKF/character-count/NG checker (`check_okf.py`; run ONLY if `<author>` explicitly requests it) |
+| `.agents/skills/` | Optional workspace skills | On-demand genre/drafting skills (loaded automatically only when relevant) |
 | `AGENTS.md` / `README.md` / `SETUP.md` | Rules & guides | Always-loaded AI rules (English), human guide (Japanese), one-time setup guide (Japanese) |
 
 Rules:
@@ -60,6 +61,7 @@ Do NOT mix planning, drafting, auditing, and canon updates in a single pass. Nev
    - Create a beat sheet in `novel/plot/beats/` (POV, scene breakdown, foreshadowing moves, hook) before drafting prose.
 2. **Pass 2 — Drafting**:
    - Draft in `novel/episodes/` following the beat sheet and `okf/style/style-guide.md` (`okf/` is Read-Only; `sample/` is off-limits).
+   - If a matching workspace skill under `.agents/skills/` applies to the scene/genre (e.g., `sensual-novel`), activate and follow it for prose density and craft.
    - Enforce strict POV lock, Show don't tell, NG-expression avoidance, and natural scene endings (no AI summary wrap-up narration).
 3. **Pass 3 — Continuity Audit & Line Edit (Separate Pass)**:
    - Run in a separate pass (or isolated subagent context when available):
